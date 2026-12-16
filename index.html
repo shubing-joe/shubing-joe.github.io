@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>Shubing Joe · 研究手记与数据工具</title>
+  <meta name="description" content="重算公开研究中的分歧，体验一次表格合并如何改变结果。用浏览器里的免费工具检查自己的表。">
+  <link rel="stylesheet" href="site.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+<header class="wrap mast">
+  <a href="./" class="brand"><span class="mark" aria-hidden="true"></span>Shubing Joe</a>
+  <nav><a aria-current="page" href="./">研究手记</a><a href="check.html">数据工具</a><a href="#about">关于</a></nav>
+</header>
+<main class="wrap">
+  <article>
+    <div class="hero">
+      <div class="lede">
+        <div class="eyebrow"><span>FRESH · 数据复核</span><i></i><time datetime="2026-12-16">2026.12.16</time></div>
+        <h1>少了五个团队，<br>多数意见<span>翻转了。</span></h1>
+        <p>38 个团队分析同一组脑成像数据。一张统计方法表里，只有 33 个团队的记录。把两张表合在一起，哪一项判断会变？</p>
+        <div class="actions"><a class="primary" href="#matrix">查看全部 40 项 <span>↓</span></a><a class="jump" href="check.html">检查自己的表 <span>↗</span></a></div>
+      </div>
+      <figure class="lab" id="experiment">
+        <div class="split"><strong id="case">假设 3 · 参与者 5</strong><span class="mono" id="size">38 个团队</span></div>
+        <div class="toggle" role="group" aria-label="选择统计口径"><button id="full" aria-pressed="true">完整结果表</button><button id="matched" aria-pressed="false">仅保留匹配项</button></div>
+        <div id="dots" aria-hidden="true"></div>
+        <div class="legend" aria-live="polite"><div><i class="yes"></i>是 <b id="numYes">16</b></div><div><i class="no"></i>否 <b id="numNo">17</b></div><div><i class="skip"></i>未分析 <b id="numSkip">5</b></div></div>
+        <figcaption id="caption">每个圆点代表一支团队。切换统计口径，查看缺少的记录。</figcaption>
+      </figure>
+    </div>
+    <section class="block" id="matrix">
+      <div class="intro"><div class="eyebrow">FRESH / 研究二</div><h2>一项翻转，其余呢？</h2><p>4 个假设，每个假设涉及 10 位参与者。每格显示回答“是”的团队数减去回答“否”的团队数。选择格子查看合并前后的差异。</p></div>
+      <div class="grid-area">
+        <div class="matrix-head"><strong>各项回答人数差</strong><div class="key"><span>否较多</span><i></i><span>是较多</span></div></div>
+        <div class="toggle" role="group" aria-label="矩阵统计口径"><button id="matrixFull" aria-pressed="true">完整结果表</button><button id="matrixMatched" aria-pressed="false">仅保留匹配项</button></div>
+        <div id="cells" role="group" aria-label="按假设与参与者选择一项判断"></div>
+        <div class="axis">参与者编号</div>
+        <div id="finding" aria-live="polite">正在读取公开汇总结果…</div>
+        <div class="split links"><a href="#experiment">在上图中比较 ↑</a><a id="permalink" href="#h3-p5">本项直达链接 ↗</a></div>
+      </div>
+    </section>
+    <section class="block" id="method">
+      <div class="intro"><div class="eyebrow">复核方法</div><h2>分歧从哪里来？</h2></div>
+      <div class="story">
+        <p>FRESH 研究邀请 38 支团队独立分析功能近红外光谱数据。我选了研究二，按研究编号和团队编号匹配结果表与统计方法表。两表在这项研究里各自的团队编号都唯一。原表的“是”和“否”表示各团队是否报告显著结果。</p>
+        <p>用内连接只会留下同时出现的 33 支团队。以假设 3 的第 5 位参与者为例，这一项问的是手指敲击时，对侧初级运动皮层有没有反应。五条未匹配记录包含两个“否”和三个“未分析”。“是”仍有 16 票，“否”从 17 票降至 15 票。</p>
+        <p>复核时我保留“未分析”一类，分别计算两种口径下的票差。只有票差从正变负或从负变正才记为翻转。40 项中有 1 项满足条件。这个例子是独立的合并敏感性演示，团队投票只能衡量分歧。原论文的科学结论需要结合其方法和统计分析来理解。</p>
+        <details><summary>来源、数据版本与复算文件</summary>
+          <p>Yücel 等，<cite>fNIRS reproducibility varies with data quality, analysis pipelines, and researcher experience</cite>，Communications Biology，2025。本站根据公开结果表汇总计数并模拟筛选。</p>
+          <p class="links"><a href="https://doi.org/10.1038/s42003-025-08412-1">原始论文 ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">论文许可 CC BY 4.0 ↗</a><a href="https://github.com/ibs-lab/FRESH/tree/535ef2adf84f0d9a5d8675581f78cd6537ca46d0/data">数据版本 535ef2a ↗</a></p>
+          <p>下载脚本，使用 Python 3 运行 <code>python3 reproduce.py</code>。程序会读取两份公开表、核对 SHA-256 并生成可供比对的 results.json。</p>
+          <p class="links"><a href="reproduce.py" download>下载复算脚本 ↓</a><a href="results.json" download>下载汇总数据 ↓</a></p>
+        </details>
+      </div>
+    </section>
+    <aside class="tool-link"><div><div class="eyebrow">浏览器工具</div><h2>你的表格合并后，少了谁？</h2><p>查看未匹配记录、重复键和合并前后的分类计数。文件由当前浏览器处理。</p></div><a class="primary" href="check.html">打开合并检查器 <span>↗</span></a></aside>
+    <section class="block" id="opportunity">
+      <div class="intro"><div class="eyebrow">研究机会</div><h2>这值得做成产品吗？</h2></div>
+      <div class="story">
+        <p>一笔重复匹配有时恰好抵消一条缺失记录。合并前后行数相等，分组结果却变了。检查器的示例里就藏着这两个错误。</p>
+        <p>研究人员已经可以用电子表格或 SQL 做核对。值得验证的机会是，能否帮跨团队复核者更快定位改变结论的那一步。目前独立付费需求待验证。</p>
+        <details><summary>怎样判断它值得继续投入？</summary>
+          <p>用两组难度相近、已有独立答案的历史案例，交替使用原有流程和检查器。包括完整匹配、漏行、重复键和两者相抵的情况。记录错误放行次数、误报、复核用时和是否改变了原决定。</p>
+          <p>如果换一批数据后没有减少错误放行，也没有节省复核时间，就保留免费工具，暂停扩展。若出现重复使用和实付意愿，再调查批量复核的需求。</p>
+        </details>
+      </div>
+    </section>
+    <section class="block" id="about">
+      <div class="intro"><div class="eyebrow">关于本站</div><h2>Shubing Joe</h2></div>
+      <div class="story"><p>这里是我的个人研究手记。我关心科学数据如何影响技术判断，也会把复核里反复用到的步骤做成小工具。每篇手记保留原始来源、计算方法和结论的适用范围。</p><p class="links"><a href="https://github.com/shubing-joe">GitHub ↗</a><a href="https://github.com/shubing-joe/shubing-joe.github.io">网站源码 ↗</a></p></div>
+    </section>
+  </article>
+</main>
+<footer class="wrap"><span>Shubing Joe · 研究手记</span><a href="#">回到顶部 ↑</a></footer>
+</body>
+</html>

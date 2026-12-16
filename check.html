@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>表格合并检查器 · Shubing Joe</title>
+  <meta name="description" content="选择两份 CSV 或 TSV 文件，在浏览器内核对未匹配的行、重复键和内连接前后的分类计数。">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="check.js"></script>
+</head>
+<body>
+<header class="wrap mast">
+  <a href="./" class="brand"><span class="mark" aria-hidden="true"></span>Shubing Joe</a>
+  <nav><a href="./">研究手记</a><a aria-current="page" href="check.html">数据工具</a><a href="./#about">关于</a></nav>
+</header>
+<main class="wrap tool">
+  <div class="eyebrow">本地计算　/　CSV · TSV</div>
+  <h1>两张表合并后，<span>少了谁？</span></h1>
+  <p>选择文件和用来匹配的列，预览内连接会漏掉或重复计算哪些记录。文件仅在你的浏览器内处理。</p>
+  <div class="actions"><button class="primary" id="example">试用一组示例 <span>↓</span></button><button id="clear" class="jump">清空</button></div>
+  <div class="files">
+    <section class="box">
+      <h2>左表 · 原始记录</h2>
+      <label class="file">选择文件<input id="fileA" type="file" accept=".csv,.tsv,.txt"></label>
+      <p id="infoA">首行需要有列名</p>
+      <label>用哪列匹配<select id="keyA" disabled><option>请先选择文件</option></select></label>
+      <label>按哪列统计变化（可选）<select id="group" disabled><option>只看总行数</option></select></label>
+    </section>
+    <section class="box">
+      <h2>右表 · 补充信息</h2>
+      <label class="file">选择文件<input id="fileB" type="file" accept=".csv,.tsv,.txt"></label>
+      <p id="infoB">首行需要有列名</p>
+      <label>用哪列匹配<select id="keyB" disabled><option>请先选择文件</option></select></label>
+      <p class="guide">按文本精确匹配，保留前导零、大小写和空格。空键或全空格键不匹配。重复键按所有组合计入合并行数。</p>
+    </section>
+  </div>
+  <div id="notice" role="status">支持 UTF-8 和带字节序标记的 UTF-16 文件。单表最多 10 MiB、10 万行。</div>
+  <section id="report" hidden>
+    <div class="split"><h2>合并预览</h2><button class="jump" id="save">下载汇总 JSON ↓</button></div>
+    <div class="stats" id="stats"></div>
+    <div id="groups"></div>
+    <div id="problems"></div>
+    <p class="guide">汇总文件包含分类值和计数。页面仅预览前 20 个问题键，下载文件包含完整分类汇总。</p>
+  </section>
+  <aside class="links"><a href="./#method">这项检查来自一项脑成像数据复核 ↗</a></aside>
+</main>
+<footer class="wrap"><span>Shubing Joe · 数据工具</span><a href="#">回到顶部 ↑</a></footer>
+</body>
+</html>
